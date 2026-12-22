@@ -1,6 +1,6 @@
 def input_list(L,n):
     for i in range(n):
-        a=int(input("number "))
+        a=int(input(f"element {i} "))
         L.append(a)
 
 def arethmetic_product_and_conditional_logic():
@@ -85,5 +85,62 @@ def Finding_Extremes_Min_Max_in_a_List():
         if L[i]>Max:
             Max=L[i]
     print(f"max is {Max},min is {minimum}")
-Finding_Extremes_Min_Max_in_a_List()
-            
+# Finding_Extremes_Min_Max_in_a_List()
+def Removing_Duplicates_from_a_List():
+    "Write a script that takes a list containing duplicate items and returns a new list with only unique elements"
+    L=[]
+    n=int(input("no of elements:"))
+    input_list(L,n)
+    Cleaned_list=[]
+    for i in range(n):
+        if L[i] not in Cleaned_list:
+            Cleaned_list.append(L[i])
+    print(Cleaned_list)
+#Removing_Duplicates_from_a_List()
+def List_Comparison_and_Boolean_Logic():
+    "Write a function to return True if the first and last number of a given list is the same. If the numbers are different, return False"
+    L=[]
+    n=int(input("no elements"))
+    input_list(L,n)
+    if L[0]==L[-1]:
+        return True
+    else:
+        return False
+# L=List_Comparison_and_Boolean_Logic()
+# print(L)
+def Filtering_Lists_with_Conditional_Logic():
+    "Iterate through a given list of numbers and print only those numbers which are divisible by 5."
+    L=[]
+    n=int(input("no elements"))
+    input_list(L,n)
+    Divisible_by_5=[]
+    for i in range(n):
+        if L[i]%5==0:
+            Divisible_by_5.append(L[i])
+    return Divisible_by_5
+# L=Filtering_Lists_with_Conditional_Logic()
+# print(L)
+def Substring_Frequency_Analysis():
+    "Write a program to find how many times the substring “Emma” appears in a given string."
+    str=input("enter string")
+    ws=str.split()
+    counter=0
+    for i in ws:
+        if i.lower()=="emma":
+            counter+=1
+    print(f"Emma appeared {counter} times")
+# Substring_Frequency_Analysis()
+def Nested_Loops_for_Pattern_Generation():
+    '''Print the following pattern where each row contains a number repeated a specific number of times based on its value.
+
+1 
+2 2 
+3 3 3 
+4 4 4 4 
+5 5 5 5 5'''
+    n=int(input("no of rows"))
+    for i in range(1,n+1):
+        for j in range(i):
+            print(i,end=" ")
+        print()
+#Nested_Loops_for_Pattern_Generation()
