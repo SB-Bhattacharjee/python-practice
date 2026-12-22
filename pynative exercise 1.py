@@ -123,13 +123,14 @@ def Filtering_Lists_with_Conditional_Logic():
 def Substring_Frequency_Analysis():
     "Write a program to find how many times the substring “Emma” appears in a given string."
     str=input("enter string")
+    finding=input("what word to count")
     ws=str.split()
     counter=0
     for i in ws:
-        if i.lower()=="emma":
+        if i.lower()==finding.lower():
             counter+=1
-    print(f"Emma appeared {counter} times")
-# Substring_Frequency_Analysis()
+    print(f"{finding} appeared {counter} times")
+#Substring_Frequency_Analysis()
 def Nested_Loops_for_Pattern_Generation():
     '''Print the following pattern where each row contains a number repeated a specific number of times based on its value.
 
@@ -143,4 +144,7 @@ def Nested_Loops_for_Pattern_Generation():
         for j in range(i):
             print(i,end=" ")
         print()
+        '''# Pattern printing: use end=" " inside the inner loop to 
+        stay on the same line, and a plain print() in the outer 
+        loop (after the inner loop) to move to the next row.'''
 #Nested_Loops_for_Pattern_Generation()
