@@ -148,3 +148,39 @@ def Nested_Loops_for_Pattern_Generation():
         stay on the same line, and a plain print() in the outer 
         loop (after the inner loop) to move to the next row.'''
 #Nested_Loops_for_Pattern_Generation()
+def Numerical_Palindrome_Check():
+    "Write a program to check if a given number is a palindrome (reads the same forwards and backwards)."
+    n=int(input("number"))
+    b=n
+    d=0
+    a=len(str(n))
+    for i in range(a):
+        c=n%10
+        print(c)
+        n=n//10
+        print(n)
+        d+=10**(a-i-1)*c
+        print(d)
+    print(d)
+    if d==b:
+        print(f"{b} is pallindrome")
+    else:
+        print(f"{b} is not pallindrome")
+#Numerical_Palindrome_Check()
+def Merging_Lists_with_Parit_Filtering():
+    "Create a new list from two given lists such that the new list contains odd numbers from the first list and even numbers from the second list."
+    L1=[]
+    L2=[]
+    n1=int(input("no elements in L1"))
+    n2=int(input("no elements in L2"))
+    input_list(L1,n1)
+    input_list(L2,n2)
+    L3=[]
+    for i in range(n1):
+        if L1[i]%2!=0:
+            L3.append(L1[i])
+    for i in range(n2):
+        if L2[i]%2==0:
+            L3.append(L2[i])
+    print(L3)
+#Merging_Lists_with_Parit_Filtering()
