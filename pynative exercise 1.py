@@ -184,3 +184,37 @@ def Merging_Lists_with_Parit_Filtering():
             L3.append(L2[i])
     print(L3)
 #Merging_Lists_with_Parit_Filtering()
+def Integer_Digit_Extraction_and_Reversal():
+    "Write a program to extract each digit from an integer in the reverse order."
+    num=int(input("enter number"))
+    rev=0
+    temp=len(str(num))
+    for i in range(temp):
+        remainder=num%10
+        num=num//10
+        rev+=10**(temp-i-1)*remainder
+    print(rev)
+# Integer_Digit_Extraction_and_Reversal()
+def Multi_Tiered_Income_Tax_Calculation():
+    '''Calculate income tax for a given income based on these rules:
+First $10,000: 0% tax
+Next $10,000: 10% tax
+Remaining income: 20% tax'''
+    money=int(input("your money"))
+    tax=0
+    if money<10000:
+        tax=0
+    elif money<20000:
+        tax=(money-10000)*10/100
+    else:
+        tax=(money-20000)*20/100+1000
+    print(f"tax is {tax}")
+# Multi_Tiered_Income_Tax_Calculation()
+def Nested_Loops_for_Multiplication_Tables():
+    "To master “Matrix Generation.” This builds on the nested loop concepts from Exercise 8 and applies them to generate a structured data table. This is essential for understanding how to populate 2D arrays or generate spreadsheets."
+    num=10
+    for i in range(1,11):
+        for j in range(1,11):
+            print(i*j,end="|")
+        print()
+# Nested_Loops_for_Multiplication_Tables()
