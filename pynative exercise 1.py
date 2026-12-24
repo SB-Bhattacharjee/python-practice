@@ -218,3 +218,60 @@ def Nested_Loops_for_Multiplication_Tables():
             print(i*j,end="|")
         print()
 # Nested_Loops_for_Multiplication_Tables()
+def Downward_Half_Pyramid_Pattern():
+    " Print a downward half-pyramid pattern using stars (*)."
+    n=int(input("enter no rows"))
+    for i in range(n):
+        for j in range(n-i):
+            print("*",end="")
+        print()
+# Downward_Half_Pyramid_Pattern()
+def Custom_Exponentiation_Function(num,power):
+    "Write a function called exponent(base, exp) that returns an integer value of the base raised to the power of the exponent."
+    answer=1
+    for i in range(power):
+        answer*=num
+    return answer
+# print(Custom_Exponentiation_Function(5,2))
+def Check_Palindrome_Number():
+    " Write a program to check if a given number is a palindrome. A palindrome number remains the same when its digits are reversed (e.g., 121, 545)."
+    num=int(input("enter no"))
+    c=0
+    copy=num
+    length=len(str(num))
+    a=0
+    while num>0:
+        d=num%10
+        num=num//10
+        c+=10**(length-a-1)*d
+        print(c)
+        a+=1
+    if c==copy:
+        return True
+    else:
+        return False
+# print(Check_Palindrome_Number())
+def Generate_Fibonacci_Series():
+    "Write a program to print the first 15 terms of the Fibonacci series. The sequence starts with 0 and 1, and each subsequent number is the sum of the two preceding ones."
+    n=int(input("no of numbers"))
+    a=0
+    b=1
+    for i in range(n):
+        print(a,end=" ")
+        a,b=b,a+b
+# Generate_Fibonacci_Series()
+def Check_Leap_Year():
+    ''' Write a program that takes a year as input and determines if it is a leap year.
+A leap year is a year in the Gregorian calendar that contains an extra day, making it 366 days long instead of the usual 365. This extra day, February 29th, is added to keep the calendar synchronized with the Earth’s revolution around the Sun.
+Rules for leap years: a year is a leap year if it’s divisible by 4, unless it’s also divisible by 100 but not by 400.'''
+    year=int(input("year"))
+    print(year,end=" ")
+    if year%400==0:
+        return True
+    elif year%100==0:
+        return False
+    elif year%4==0:
+        return True
+    else:
+        return False
+# print(f"is your year and its {Check_Leap_Year()}ly a leap year")
