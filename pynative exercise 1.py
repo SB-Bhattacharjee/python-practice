@@ -1,8 +1,14 @@
-def input_list(L,n):
+def input_list(L:List,n:int):
+    "L is list,n is no elements"
     for i in range(n):
         a=int(input(f"element {i} "))
         L.append(a)
-
+def input_dictionary(d:Dictionary,n:int):
+    "d is dictionary,n is no elements"
+    for i in range(n):
+        key=input(f"key {i}")
+        value=int(input(f"value {i}"))
+        d[key]=value
 def arethmetic_product_and_conditional_logic():
     "Write a Python function that accepts two integer numbers. If the product of the two numbers is less than or equal to 1000, return their product; otherwise, return their sum."
     int1=int(input("integer 1"))
@@ -86,11 +92,9 @@ def Finding_Extremes_Min_Max_in_a_List():
             Max=L[i]
     print(f"max is {Max},min is {minimum}")
 # Finding_Extremes_Min_Max_in_a_List()
-def Removing_Duplicates_from_a_List():
+def Removing_Duplicates_from_a_List(L:list,Cleaned_list:list):
     "Write a script that takes a list containing duplicate items and returns a new list with only unique elements"
-    L=[]
-    n=int(input("no of elements:"))
-    input_list(L,n)
+    n=len(L)
     Cleaned_list=[]
     for i in range(n):
         if L[i] not in Cleaned_list:
@@ -275,3 +279,68 @@ Rules for leap years: a year is a leap year if itâ€™s divisible by 4, unless itâ
     else:
         return False
 # print(f"is your year and its {Check_Leap_Year()}ly a leap year")
+def Merge_Two_Dictionaries():
+    "Write a program that takes two separate dictionaries and merges them into one single dictionary."
+    d1={}
+    d2={}
+    input_dictionary(d1,3)
+    input_dictionary(d2,2)
+    d3={}
+    for k in d1:
+        d3[k]=d1[k]
+    for k in d2:
+        d3[k]=d2[k]
+    print(d1,d2,d3)
+# Merge_Two_Dictionaries()    
+def Find_Common_Elements():
+    "Take two lists and find the elements that appear in both. Use Sets to perform the operation."
+    L1=[]
+    L2=[]
+    L3=[]
+    input_list(L1,2)
+    input_list(L2,3)
+    iterations=max(len(L1),len(L2))
+    if iterations==len(L1):
+        for i in range(iterations):
+            if L1[i] in L2:
+                L3.append(L1[i])
+    else:
+        for i in range(iterations):
+            if L2[i] in L1:
+                L3.append(L2[i])
+    L4=[]
+    Removing_Duplicates_from_a_List(L3,L4)   
+    del L3,L2,L1
+    print(L4) 
+# Find_Common_Elements()
+def Split_Odd_and_Even_Numbers():
+    " Start with a list of 10 numbers. Iterate through them and sort them into two separate lists: one for even numbers and one for odd numbers."
+    L=[]
+    input_list(L,9)
+    even=[]
+    odd=[]
+    for i in range(len(L)):
+        if L[i]%2==0:
+            even.append(L[i])
+        else:
+            odd.append(L[i])
+    print(f"even:{even} odd:{odd}")
+# Split_Odd_and_Even_Numbers()
+def Print_Length_of_Each_Word():
+    " Create a list of 5 words. Write a loop that iterates through the list and prints each word alongside its character count."
+    L=["apple","banana","cherry","mango","lichi"]
+    for i in range(len(L)):
+        print(len(L[i]),L[i])
+# Print_Length_of_Each_Word()
+def Count_Word_Frequency(str:str):
+    '''Write a program that counts how many times each word appears in a given paragraph and stores these counts in a dictionary.
+    str is the string'''
+    ws=str.split()
+    d={}
+    for w in ws:
+        if w in d:
+            d[w]+=1
+        else:
+            d[w]=1
+    print(d)
+# Count_Word_Frequency()
