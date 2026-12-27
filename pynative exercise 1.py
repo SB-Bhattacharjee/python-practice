@@ -344,3 +344,89 @@ def Count_Word_Frequency(str:str):
             d[w]=1
     print(d)
 # Count_Word_Frequency()
+def Print_Alternate_Prime_Numbers():
+    "Write a program to find all prime numbers up to 20, but only print every second (alternate) prime number found."
+    n=20
+    L=[]
+    for i in range(2,n+1):
+        factor=0
+        counter=0
+        for j in range(1,i+1):
+            if i%j==0:
+                factor+=1
+        if factor==2:
+            counter+=1
+            L.append(i)
+    for i in range(0,len(L),2):
+        print(L[i])
+# Print_Alternate_Prime_Numbers()
+def Create_a_Dictionary_of_Squares():
+    " Create a dictionary where the keys are numbers from 1 to 10 and the values are the squares of those numbers (e.g., 2: 4, 3: 9)."
+    d={}
+    for i in range(11):
+        print(d)    
+# Create_a_Dictionary_of_Squares()
+def Replace_Spaces_with_Underscores():
+    "Ask the user for a sentence. Replace every empty space in that sentence with an underscore (_) and print the final result."
+    old_string=str(input("sentence"))
+    new_string=old_string.replace(" ","_",-1)
+    return new_string
+# print(Replace_Spaces_with_Underscores())
+def Print_Reverse_Number_Pattern():
+    "Print a downward number pattern where each row starts with a decreasing value."
+    for i in range(5,0,-1):
+        for j in range(i,0,-1):
+            print(j,end=" ")
+        print()
+# Print_Reverse_Number_Pattern()        
+def Check_String_for_Digits():
+    "Write a program to check if a user-entered string contains any numeric digits. Use a for loop to examine each character."
+    string=input("enter string")
+    counter=0
+    for i in range(len(string)):
+        if string[i].isdigit():
+            counter+=1
+    if counter!=0:
+        print("string has digits in it is true")
+    else:
+        print("string has digits in it is false")
+# Check_String_for_Digits()
+def Capitalize_Each_Word_Without_title():
+    "Write a program to capitalize the first letter of each word in a given string without using the built-in .title() method."
+    string=input("enter string")
+    L=list(string)
+    L[0]=chr(ord(L[0])-32)
+    for i in range(len(L)):
+        if L[i]==" ":
+            L[i+1]=chr(ord(L[i+1])-32)
+    new_string="".join(L)
+    print(new_string)
+# Capitalize_Each_Word_Without_title()
+def Simple_Countdown_Timer():
+    "Create a countdown timer that starts from a given number and counts down to zero using a while loop."
+    import time
+    number=int(input("from what number"))
+    while number>0:
+        print(f"{number}")
+        number-=1
+        time.sleep(1)
+# Simple_Countdown_Timer()
+def Write_and_Read_a_File():
+    "Write a program that creates a new text file named notes.txt, writes three separate lines of text to it, and then reads that file back to display the contents in the console."
+    flobj=open("sample.txt","w")
+    str=input("string")
+    flobj.write(str)
+    flobj.close()
+    flobj=open("sample.txt","r")
+    dt=flobj.read()
+    print(dt)
+Write_and_Read_a_File()
+def Count_Words_in_a_File():
+    "Write a script that opens an existing .txt file and counts the total number of words it contains."
+    flobj=open("sample.txt","r")
+    dt=flobj.read().split()
+    flobj.close()
+    total_words=len(dt)
+    print(f"total no words is {total_words}")
+Count_Words_in_a_File()
+
