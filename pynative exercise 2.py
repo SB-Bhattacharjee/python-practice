@@ -72,4 +72,4 @@ def Print_List_in_Reverse_Order():
     input_list(l,4)
     for i in reversed(l): #read reversed() vs l.reverse() docs a bit pls
         print(i)
-Print_List_in_Reverse_Order()
+# Print_List_in_Reverse_Order()
