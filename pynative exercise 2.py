@@ -1,3 +1,5 @@
+from pynative_exercise_1 import input_dictionary as input_dictionary
+from pynative_exercise_1 import input_list as input_list
 def Print_First_10_Natural_Numbers():
     "Write a program to print the first 10 natural numbers using a while loop. Each number should be printed on a new line."
     n=10
@@ -30,3 +32,44 @@ def Print_a_Number_Multiplication_Table():
     for i in range(1,number+1):
         print(number*i)
 # Print_a_Number_Multiplication_Table()
+def Filter_List_Numbers_by_Conditions():
+    ''' Given a list of numbers, iterate through it and print numbers that satisfy these conditions:
+
+The number must be divisible by five.
+If the number is greater than 150, skip it and move to the next.
+If the number is greater than 500, stop the loop entirely.'''
+    L=[]
+    input_list(L,3)
+    for i in range(len(L)):
+        if L[i]>500:
+            break
+        if L[i]>150:
+            continue
+        if L[i]%5==0:
+            print(L[i])
+# Filter_List_Numbers_by_Conditions()
+def  Count_Occurrences_of_an_Element():
+    " Given a list of numbers, use a loop to count how many times a specific number (e.g., 10) appears."
+    L=[]
+    input_list(L,4)
+    element_to_count=int(input("which element to count"))
+    counter=0
+    for i in range(len(L)):
+        if L[i]==element_to_count:
+            counter+=1
+    print(f"{element_to_count} appears {counter} times")
+# Count_Occurrences_of_an_Element()
+def Print_Elements_at_Odd_Indexes():
+    "Given a Python list, use a loop to print only the elements that are located at odd index positions (index 1, 3, 5, etc.)."
+    l=[]
+    input_list(l,5)
+    for i in range(1,len(l),2):
+        print(l[i])
+# Print_Elements_at_Odd_Indexes()
+def Print_List_in_Reverse_Order():
+    "Learn to loop backward with reversed(), so you can process the newest or last items first without copying or changing the list."
+    l=[]
+    input_list(l,4)
+    for i in reversed(l): #read reversed() vs l.reverse() docs a bit pls
+        print(i)
+Print_List_in_Reverse_Order()
