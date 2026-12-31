@@ -73,3 +73,67 @@ def Print_List_in_Reverse_Order():
     for i in reversed(l): #read reversed() vs l.reverse() docs a bit pls
         print(i)
 # Print_List_in_Reverse_Order()
+def Reverse_a_String_No_Slicing():
+    "Write a program that takes a string and reverses it using a for loop. While Pythons [::-1] shortcut is famous, reversing a string manually is a classic way to understand how sequences are constructed."
+    string=input("enter your string")
+    reverse_string=""
+    for i in range(-1,-len(string),-1):
+        reverse_string+=string[i]
+    return reverse_string
+# print(Reverse_a_String_No_Slicing()) 
+def Count_Vowels_and_Consonants():
+    "Write a program that counts the total number of vowels and consonants in a given sentence, ignoring spaces and special characters."
+    string=input("enter string")
+    vowels=0
+    consonants=0
+    for i in range(len(string)):
+        if string[i].isalpha():
+            if string[i].lower() in "aeiou":
+                vowels+=1
+            elif string[i].lower() not in "aeiou":
+                consonants+=1
+    print(f"no of vowels is {vowels},no consonants is {consonants}")
+def Reverse_an_Integer(number):
+    "Write a program to reverse a given integer number (e.g., 76542 should become 24567)."
+    reversed=0
+    count=0
+    length=len(str(number))
+    while number>0:
+        digit=number%10
+        number=number//10
+        reversed+=10**(length-count-1)*digit
+        count+=1
+    return reversed
+# Reverse_an_Integer( )
+def Count_Digits_in_a_Number():
+    "Write a program to count the total number of digits in a given integer using a while loop."
+    number=int(input("number"))
+    length=0
+    while number>0:
+        number//=10
+        length+=1
+    print(f"length of number is {length}")
+# Count_Digits_in_a_Number()
+def Find_Largest_and_Smallest_Digit():
+    "Write a program to find the largest and smallest digit within a given integer (e.g., in 75869, the largest is 9 and the smallest is 5)."
+    number=int(input("number"))
+    maximum=0
+    minimum=99
+    while number>0:
+        digit=number%10
+        if digit>maximum:
+            maximum=digit
+        if digit<minimum:
+            minimum=digit  
+        number//=10
+    print(f"maximum is {maximum},minimum is {minimum}")
+# Find_Largest_and_Smallest_Digit()
+def  Check_for_a_Palindrome_Number():
+    "Write a program to check if a given number is a palindrome. A palindrome number is a number that remains the same when its digits are reversed (e.g., 121, 343)."
+    number=int(input("number to check for pallindrome"))
+    reversed_number=Reverse_an_Integer(number)
+    if number==reversed_number:
+        print(f"{number} is a pallindrome")
+    else:
+        print(f"{number} is not a pallindrome")
+# Check_for_a_Palindrome_Number()
