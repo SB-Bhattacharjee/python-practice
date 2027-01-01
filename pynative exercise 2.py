@@ -137,3 +137,45 @@ def  Check_for_a_Palindrome_Number():
     else:
         print(f"{number} is not a pallindrome")
 # Check_for_a_Palindrome_Number()
+def Find_Factorial_of_a_Number():
+    "Write a program to use a loop to find the factorial of a given number (e.g., 5!). The factorial of N is the product of all integers from 1 to N."
+    number=int(input("number whose factorial is too be found"))
+    factorial=1
+    for i in range(1,number+1):
+        factorial*=i
+    print(f"facctorial of {number} is {factorial}")
+# Find_Factorial_of_a_Number()
+def Generate_a_Collatz_Sequence():
+    "The Collatz conjecture states that if you start with any positive integer n, and if n is even, divide it by 2; if n is odd, multiply it by 3 and add 1. Repeat the process. The sequence will always eventually reach 1. Write a program to print this sequence for a given number."
+    number=int(input("enter number"))
+    while  number!=1:
+        if number%2==0:
+            number/=2
+            print(number)
+        elif number%2!=0:
+            number=3*number+1
+            print(number)
+# Generate_a_Collatz_Sequence()
+def Check_for_an_Armstrong_Number():
+    " Write a program to check if a number is an Armstrong number. An Armstrong number (for a 3-digit number) is an integer such that the sum of the cubes of its digits is equal to the number itself (e.g., 153 = 1^3 + 5^3 + 3^3)."
+    number=int(input("enter number to check if armgstrong number or not"))
+    length=len(str(number))
+    temp=0
+    original=number
+    for i in range(length):
+        digit=number%10
+        number//=10
+        temp=temp+digit**length
+    if temp==original:
+        print(f"{temp} is an armstrong number")
+    else:
+        print(f"{temp} is not an armstrong number")
+# Check_for_an_Armstrong_Number()
+def Print_Right_Angled_Triangle_Number():
+    "Write a program to print a right-angled triangle pattern where each row contains increasing numbers up to the row number."
+    number=int(input("number of rows"))
+    for i in range(1,number+1):
+        for j in range(1,i+1):
+            print(j,end=" ")
+        print()
+Print_Right_Angled_Triangle_Number()
