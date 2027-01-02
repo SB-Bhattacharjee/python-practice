@@ -178,4 +178,68 @@ def Print_Right_Angled_Triangle_Number():
         for j in range(1,i+1):
             print(j,end=" ")
         print()
-Print_Right_Angled_Triangle_Number()
+# Print_Right_Angled_Triangle_Number()
+def Print_a_Decreasing_Number_Pattern():
+    ''' Write a program to use for loop to print the following reverse number pattern:
+
+5 4 3 2 1 
+4 3 2 1 
+3 2 1 
+2 1 
+1
+'''
+    number=5
+    for i in range(5,0,-1):
+        for j in range(i,0,-1):
+            print(j,end=" ")
+        print()
+# Print_a_Decreasing_Number_Pattern()
+def Print_Alternate_Numbers_1_20():
+    " Write a program to print a pattern of alternate numbers from 1 to 20 (e.g., 1, 3, 5…)."
+    number=20
+    for i in range(1,20,2):
+        print(i,end=" ")
+# Print_Alternate_Numbers_1_20()
+def Print_Alphabet_Pyramid_A_BB_CCC():
+    "Write a program to print a triangle pattern where each row consists of the same letter, and the letter changes (increments) with each new row."
+    number=int(input("number"))
+    for i in range(0,number):
+        for j in range(i+1):
+            print(chr(65+i),end=" ")
+        print()
+# Print_Alphabet_Pyramid_A_BB_CCC()
+def Print_a_Hollow_Square_Pattern():
+    " Print a 5*5 square of stars where the middle is empty, leaving only the border"
+    number=5
+    for i in range(number+1):
+        for j in range(number+1):
+                if i==0 or i==number:
+                    print("*",end="")
+                elif j==0 or j==number:
+                    print("*",end="")
+                else:
+                    print(" ",end="")
+        print()
+# Print_a_Hollow_Square_Pattern()
+def Print_a_Star_Pyramid_Pattern():
+    ''' Write a program to print the following pattern using nested loops:
+
+* 
+* * 
+* * * 
+* * * * 
+* * * * * 
+* * * * 
+* * * 
+* * 
+*'''
+    number=5
+    for i in range(number):
+        for j in range(i):
+            print("*",end=" ")
+        print()
+    for i in range(number-1,0,-1):
+        for j in range(i):
+            print("*",end=" ")
+        print()
+Print_a_Star_Pyramid_Pattern()
